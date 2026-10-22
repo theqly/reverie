@@ -319,9 +319,10 @@ services:
     container_name: router
     image: ghcr.io/apollographql/apollo-runtime:latest
     ports:
-      - "${ROUTER_PORT}:${ROUTER_INNER_PORT}"
+      - "127.0.0.1:${ROUTER_PORT}:${ROUTER_INNER_PORT}"
     volumes:
       - rover_data:/config
+      - ${REVERIE_ROUTER_CONFIG:-./apollo/router-config/config/router_config.yaml}:/config/router_config.yaml:ro
     environment:
       APOLLO_KEY: ${APOLLO_KEY}
       APOLLO_GRAPH_REF: "${APOLLO_GRAPH_REF}"
