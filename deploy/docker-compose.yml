@@ -129,24 +129,19 @@ services:
     #  retries: 10
     #  start_period: 5s
 
-  #feed-service:
-  #  build:
-  #    context: ../backend/feed-service
-  #    dockerfile: Dockerfile
-  #  container_name: feed_service
-  #  restart: unless-stopped
-  #  environment:
-  #    PORT: ${INNER_SERVICE_PORT}
-  #  ports:
-  #    - "${FEED_PORT}:${INNER_SERVICE_PORT}"
-  #  networks:
-  #    - reverie-network
-    #healthcheck:
-    #  test: ["CMD-SHELL", "wget --spider --quiet http://localhost:${INNER_SERVICE_PORT}/healthz || exit 1"]
-    #  interval: 5s
-    #  timeout: 5s
-    #  retries: 10
-    #  start_period: 5s
+  feed-service:
+    build: ../backend/feed-service
+    restart: unless-stopped
+    environment:
+      PORT: ${INNER_SERVICE_PORT}
+      OPENSEARCH_URL: ${OPENSEARCH_HOSTS}
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FEED_PORT}:${INNER_SERVICE_PORT}"
+    networks:
+      - reverie-network
 
   lamifare:
     build:
@@ -290,12 +285,12 @@ services:
     volumes:
       - opensearch_data:/usr/share/opensearch/data
     ports:
-      - "${OPENSEARCH_HTTP_PORT}:${OPENSEARCH_HTTP_PORT}"
+      - "127.0.0.1:${OPENSEARCH_HTTP_PORT}:9200"
       - "${OPENSEARCH_PA_PORT}:${OPENSEARCH_PA_PORT}"
     networks:
       - reverie-network
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:${OPENSEARCH_HTTP_PORT}"]
+      test: ["CMD", "curl", "-f", "http://localhost:9200"]
       interval: 30s
       timeout: 10s
       retries: 10
