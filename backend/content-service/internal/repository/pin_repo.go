@@ -219,7 +219,7 @@ func (r *PinRepository) Update(ctx context.Context, id uuid.UUID, updated models
 		go func(p models.Pin) {
 			event := events1.PinUpdated{
 				BaseEvent:   kafka.NewBaseEvent(),
-				PinID:       p.ID.String(),
+				PinID:       id.String(),
 				Name:        p.Name,
 				Description: p.Description,
 				Latitude:    p.Latitude,

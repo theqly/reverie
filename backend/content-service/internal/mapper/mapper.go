@@ -111,10 +111,10 @@ func UpdateToDomainBoard(input *model.UpdateBoardInput) *models.Board {
 
 func ToGraphQLPin(p *models.Pin) *model.Pin {
 	return &model.Pin{
-		ID:    p.ID,
-		Name:  p.Name,
-		Owner: &model.User{ID: p.OwnerID},
-		// Address:     p.Address,
+		ID:          p.ID,
+		Name:        p.Name,
+		Owner:       &model.User{ID: p.OwnerID},
+		Address:     &p.Address,
 		Latitude:    p.Latitude,
 		Longitude:   p.Longitude,
 		Description: &p.Description,
