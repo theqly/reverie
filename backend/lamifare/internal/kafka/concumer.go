@@ -20,7 +20,7 @@ func NewConsumer(kafkaTopic string, kafkaGroup string, log *zap.Logger) *Consume
 			Brokers:  config.CFG.KafkaBrokers,
 			Topic:    kafkaTopic,
 			GroupID:  kafkaGroup,
-			MinBytes: 10e3,
+			MinBytes: 1,
 			MaxBytes: 10e6,
 		}),
 		log: log,
