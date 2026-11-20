@@ -15,17 +15,18 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
-  Time: { input: any; output: any; }
-  UUID: { input: any; output: any; }
+  Time: { input: string; output: string; }
+  UUID: { input: string; output: string; }
 };
 
-export enum AccessLevelType {
-  Group = 'group',
-  GroupPublic = 'group_public',
-  Private = 'private',
-  Public = 'public'
-}
+export const AccessLevelType = {
+  Group: 'group',
+  GroupPublic: 'group_public',
+  Private: 'private',
+  Public: 'public'
+} as const;
 
+export type AccessLevelType = typeof AccessLevelType[keyof typeof AccessLevelType];
 export type AddCommentToBoardInput = {
   boardId: Scalars['UUID']['input'];
   message: Scalars['String']['input'];
@@ -106,6 +107,7 @@ export type CreateUserInput = {
   nick_tag: Scalars['String']['input'];
   nickname: Scalars['String']['input'];
   profilePicture?: InputMaybe<Scalars['String']['input']>;
+  userId: Scalars['UUID']['input'];
 };
 
 export type Group = {
@@ -338,11 +340,12 @@ export type MutationUpdateUserArgs = {
   userId: Scalars['UUID']['input'];
 };
 
-export enum OwnerType {
-  Group = 'group',
-  User = 'user'
-}
+export const OwnerType = {
+  Group: 'group',
+  User: 'user'
+} as const;
 
+export type OwnerType = typeof OwnerType[keyof typeof OwnerType];
 export type Pin = {
   __typename?: 'Pin';
   address?: Maybe<Scalars['String']['output']>;
@@ -647,6 +650,7 @@ export type UpdateUserInput = {
   nick_tag?: InputMaybe<Scalars['String']['input']>;
   nickname?: InputMaybe<Scalars['String']['input']>;
   profilePicture?: InputMaybe<Scalars['String']['input']>;
+  userId: Scalars['UUID']['input'];
 };
 
 export type User = {
@@ -663,24 +667,25 @@ export type User = {
   userRating: Scalars['Float']['output'];
 };
 
-export enum UserStatus {
-  Active = 'active',
-  Deleted = 'deleted'
-}
+export const UserStatus = {
+  Active: 'active',
+  Deleted: 'deleted'
+} as const;
 
+export type UserStatus = typeof UserStatus[keyof typeof UserStatus];
 export type GetUserByNickTagQueryVariables = Exact<{
   nickTag: Scalars['String']['input'];
 }>;
 
 
-export type GetUserByNickTagQuery = { __typename?: 'Query', userByTag?: { __typename?: 'User', id: any, nickname: string, email: string, nickTag: string, profilePicture?: string | null, description?: string | null, status: UserStatus, userRating: number, followers: Array<{ __typename?: 'User', id: any, nickname: string }>, following: Array<{ __typename?: 'User', id: any, nickname: string }> } | null };
+export type GetUserByNickTagQuery = { __typename?: 'Query', userByTag?: { __typename?: 'User', id: string, nickname: string, email: string, nickTag: string, profilePicture?: string | null, description?: string | null, status: UserStatus, userRating: number, followers: Array<{ __typename?: 'User', id: string, nickname: string }>, following: Array<{ __typename?: 'User', id: string, nickname: string }> } | null };
 
 export type GetUserByIdQueryVariables = Exact<{
   userId: Scalars['UUID']['input'];
 }>;
 
 
-export type GetUserByIdQuery = { __typename?: 'Query', userById?: { __typename?: 'User', id: any, nickname: string, email: string, nickTag: string, profilePicture?: string | null, description?: string | null, status: UserStatus, userRating: number, followers: Array<{ __typename?: 'User', id: any, nickname: string }>, following: Array<{ __typename?: 'User', id: any, nickname: string }> } | null };
+export type GetUserByIdQuery = { __typename?: 'Query', userById?: { __typename?: 'User', id: string, nickname: string, email: string, nickTag: string, description?: string | null, userRating: number, profilePicture?: string | null, followers: Array<{ __typename?: 'User', id: string, nickname: string }>, following: Array<{ __typename?: 'User', id: string, nickname: string }> } | null };
 
 export type GetPinsByUserIdQueryVariables = Exact<{
   userId: Scalars['UUID']['input'];
@@ -690,7 +695,7 @@ export type GetPinsByUserIdQueryVariables = Exact<{
 }>;
 
 
-export type GetPinsByUserIdQuery = { __typename?: 'Query', pinsByUser?: Array<{ __typename?: 'Pin', id: any, name: string, latitude: number, longitude: number, description?: string | null, rating: number, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null }> | null };
+export type GetPinsByUserIdQuery = { __typename?: 'Query', pinsByUser?: Array<{ __typename?: 'Pin', id: string, name: string, latitude: number, longitude: number, description?: string | null, rating: number, images?: Array<{ __typename?: 'PinImage', id: string, orderNumber: number, imageUrl: string }> | null }> | null };
 
 export type GetLikedPinsByUserIdQueryVariables = Exact<{
   userID: Scalars['UUID']['input'];
@@ -699,7 +704,25 @@ export type GetLikedPinsByUserIdQueryVariables = Exact<{
 }>;
 
 
-export type GetLikedPinsByUserIdQuery = { __typename?: 'Query', likedPinsByUser: Array<{ __typename?: 'Pin', id: any, name: string, latitude: number, longitude: number, description?: string | null, rating: number, createdAt: any, owner: { __typename?: 'User', id: any, nickname: string, profilePicture?: string | null }, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null }> };
+export type GetLikedPinsByUserIdQuery = { __typename?: 'Query', likedPinsByUser: Array<{ __typename?: 'Pin', id: string, name: string, latitude: number, longitude: number, description?: string | null, rating: number, createdAt: string, owner: { __typename?: 'User', id: string, nickname: string, profilePicture?: string | null }, images?: Array<{ __typename?: 'PinImage', id: string, orderNumber: number, imageUrl: string }> | null }> };
+
+export type GetLikedPinIdsByUserIdQueryVariables = Exact<{
+  userID: Scalars['UUID']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetLikedPinIdsByUserIdQuery = { __typename?: 'Query', likedPinsByUser: Array<{ __typename?: 'Pin', id: string }> };
+
+export type GetBookmarkedPinIdsByUserIdQueryVariables = Exact<{
+  userID: Scalars['UUID']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetBookmarkedPinIdsByUserIdQuery = { __typename?: 'Query', bookmarkedPinsByUser: Array<{ __typename?: 'Pin', id: string }> };
 
 export type GetBookmarkedPinsByUserIdQueryVariables = Exact<{
   userID: Scalars['UUID']['input'];
@@ -708,7 +731,7 @@ export type GetBookmarkedPinsByUserIdQueryVariables = Exact<{
 }>;
 
 
-export type GetBookmarkedPinsByUserIdQuery = { __typename?: 'Query', bookmarkedPinsByUser: Array<{ __typename?: 'Pin', id: any, name: string, latitude: number, longitude: number, description?: string | null, rating: number, createdAt: any, owner: { __typename?: 'User', id: any, nickname: string, profilePicture?: string | null }, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null }> };
+export type GetBookmarkedPinsByUserIdQuery = { __typename?: 'Query', bookmarkedPinsByUser: Array<{ __typename?: 'Pin', id: string, name: string, latitude: number, longitude: number, description?: string | null, rating: number, createdAt: string, owner: { __typename?: 'User', id: string, nickname: string, profilePicture?: string | null }, images?: Array<{ __typename?: 'PinImage', id: string, orderNumber: number, imageUrl: string }> | null }> };
 
 export type UpdatePinMutationVariables = Exact<{
   id: Scalars['UUID']['input'];
@@ -716,7 +739,7 @@ export type UpdatePinMutationVariables = Exact<{
 }>;
 
 
-export type UpdatePinMutation = { __typename?: 'Mutation', updatePin: { __typename?: 'Pin', id: any, name: string, latitude: number, longitude: number, description?: string | null, rating: number, createdAt: any, owner: { __typename?: 'User', id: any, nickname: string, profilePicture?: string | null }, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null } };
+export type UpdatePinMutation = { __typename?: 'Mutation', updatePin: { __typename?: 'Pin', id: string, name: string, latitude: number, longitude: number, description?: string | null } };
 
 export type UpdateBoardMutationVariables = Exact<{
   id: Scalars['UUID']['input'];
@@ -724,7 +747,7 @@ export type UpdateBoardMutationVariables = Exact<{
 }>;
 
 
-export type UpdateBoardMutation = { __typename?: 'Mutation', updateBoard: { __typename?: 'Board', id: any, name: string, description?: string | null, accessLevel: AccessLevelType, ownerId: any, authorId: any, ownerType: OwnerType, createdAt: any, savedAt: any, reactionId?: any | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: any, name: string, owner: { __typename?: 'User', id: any, nickname: string, profilePicture?: string | null }, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null }> | null } };
+export type UpdateBoardMutation = { __typename?: 'Mutation', updateBoard: { __typename?: 'Board', id: string, name: string, description?: string | null } };
 
 export type GetOwnBoardsByUserIdQueryVariables = Exact<{
   userId: Scalars['UUID']['input'];
@@ -733,7 +756,7 @@ export type GetOwnBoardsByUserIdQueryVariables = Exact<{
 }>;
 
 
-export type GetOwnBoardsByUserIdQuery = { __typename?: 'Query', ownBoardsByUser: Array<{ __typename?: 'Board', id: any, name: string, description?: string | null, accessLevel: AccessLevelType, ownerId: any, boardImageURL?: string | null, ownerType: OwnerType, reactionId?: any | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: any, name: string, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null }> | null }> };
+export type GetOwnBoardsByUserIdQuery = { __typename?: 'Query', ownBoardsByUser: Array<{ __typename?: 'Board', id: string, name: string, description?: string | null, accessLevel: AccessLevelType, ownerId: string, boardImageURL?: string | null, ownerType: OwnerType, reactionId?: string | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: string, name: string, images?: Array<{ __typename?: 'PinImage', id: string, orderNumber: number, imageUrl: string }> | null }> | null }> };
 
 export type GetLikedBoardsByUserIdQueryVariables = Exact<{
   userID: Scalars['UUID']['input'];
@@ -742,7 +765,25 @@ export type GetLikedBoardsByUserIdQueryVariables = Exact<{
 }>;
 
 
-export type GetLikedBoardsByUserIdQuery = { __typename?: 'Query', likedBoardsByUser: Array<{ __typename?: 'Board', id: any, name: string, description?: string | null, accessLevel: AccessLevelType, ownerId: any, authorId: any, ownerType: OwnerType, createdAt: any, savedAt: any, reactionId?: any | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: any, name: string, owner: { __typename?: 'User', id: any, nickname: string, profilePicture?: string | null }, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null }> | null }> };
+export type GetLikedBoardsByUserIdQuery = { __typename?: 'Query', likedBoardsByUser: Array<{ __typename?: 'Board', id: string, name: string, description?: string | null, accessLevel: AccessLevelType, ownerId: string, authorId: string, ownerType: OwnerType, createdAt: string, savedAt: string, reactionId?: string | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: string, name: string, owner: { __typename?: 'User', id: string, nickname: string, profilePicture?: string | null }, images?: Array<{ __typename?: 'PinImage', id: string, orderNumber: number, imageUrl: string }> | null }> | null }> };
+
+export type GetLikedBoardIdsByUserIdQueryVariables = Exact<{
+  userID: Scalars['UUID']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetLikedBoardIdsByUserIdQuery = { __typename?: 'Query', likedBoardsByUser: Array<{ __typename?: 'Board', id: string }> };
+
+export type GetBookmarkedBoardIdsByUserIdQueryVariables = Exact<{
+  userID: Scalars['UUID']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetBookmarkedBoardIdsByUserIdQuery = { __typename?: 'Query', bookmarkedBoardsByUser: Array<{ __typename?: 'Board', id: string }> };
 
 export type GetBookmarkedBoardsByUserIdQueryVariables = Exact<{
   userID: Scalars['UUID']['input'];
@@ -751,56 +792,56 @@ export type GetBookmarkedBoardsByUserIdQueryVariables = Exact<{
 }>;
 
 
-export type GetBookmarkedBoardsByUserIdQuery = { __typename?: 'Query', bookmarkedBoardsByUser: Array<{ __typename?: 'Board', id: any, name: string, description?: string | null, accessLevel: AccessLevelType, ownerId: any, authorId: any, ownerType: OwnerType, createdAt: any, savedAt: any, reactionId?: any | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: any, name: string, owner: { __typename?: 'User', id: any, nickname: string, profilePicture?: string | null }, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null }> | null }> };
+export type GetBookmarkedBoardsByUserIdQuery = { __typename?: 'Query', bookmarkedBoardsByUser: Array<{ __typename?: 'Board', id: string }> };
 
 export type GetUserIdByNickTagQueryVariables = Exact<{
   nickTag: Scalars['String']['input'];
 }>;
 
 
-export type GetUserIdByNickTagQuery = { __typename?: 'Query', userByTag?: { __typename?: 'User', id: any } | null };
+export type GetUserIdByNickTagQuery = { __typename?: 'Query', userByTag?: { __typename?: 'User', id: string } | null };
 
 export type GetFollowersByIdQueryVariables = Exact<{
   userId: Scalars['UUID']['input'];
 }>;
 
 
-export type GetFollowersByIdQuery = { __typename?: 'Query', followersOf: Array<{ __typename?: 'User', id: any, nickname: string, email: string, nickTag: string, profilePicture?: string | null, description?: string | null, status: UserStatus, userRating: number, followers: Array<{ __typename?: 'User', id: any, nickname: string }>, following: Array<{ __typename?: 'User', id: any, nickname: string }> }> };
+export type GetFollowersByIdQuery = { __typename?: 'Query', followersOf: Array<{ __typename?: 'User', id: string, nickname: string, email: string, nickTag: string, profilePicture?: string | null, description?: string | null, status: UserStatus, userRating: number, followers: Array<{ __typename?: 'User', id: string, nickname: string }>, following: Array<{ __typename?: 'User', id: string, nickname: string }> }> };
 
 export type CreateGroupMutationVariables = Exact<{
   input: CreateGroupInput;
 }>;
 
 
-export type CreateGroupMutation = { __typename?: 'Mutation', createGroup: { __typename?: 'Group', id: any, members: Array<{ __typename?: 'User', id: any }> } };
+export type CreateGroupMutation = { __typename?: 'Mutation', createGroup: { __typename?: 'Group', id: string, members: Array<{ __typename?: 'User', id: string }> } };
 
 export type CreateBoardMutationVariables = Exact<{
   input: CreateBoardInput;
 }>;
 
 
-export type CreateBoardMutation = { __typename?: 'Mutation', createBoard: { __typename?: 'Board', id: any, name: string, description?: string | null, boardImageURL?: string | null, accessLevel: AccessLevelType, ownerId: any, ownerType: OwnerType, reactionId?: any | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: any, name: string, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null }> | null } };
+export type CreateBoardMutation = { __typename?: 'Mutation', createBoard: { __typename?: 'Board', id: string, name: string, description?: string | null, boardImageURL?: string | null, accessLevel: AccessLevelType, ownerId: string, ownerType: OwnerType, reactionId?: string | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: string, name: string, images?: Array<{ __typename?: 'PinImage', id: string, orderNumber: number, imageUrl: string }> | null }> | null } };
 
 export type GetPinByIdQueryVariables = Exact<{
   id: Scalars['UUID']['input'];
 }>;
 
 
-export type GetPinByIdQuery = { __typename?: 'Query', pin?: { __typename?: 'Pin', id: any, name: string, latitude: number, longitude: number, description?: string | null, rating: number, owner?: { __typename?: 'User', id: any}, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null } | null };
+export type GetPinByIdQuery = { __typename?: 'Query', pin?: { __typename?: 'Pin', id: string, name: string, latitude: number, longitude: number, description?: string | null, rating: number, owner: { __typename?: 'User', id: string }, images?: Array<{ __typename?: 'PinImage', id: string, orderNumber: number, imageUrl: string }> | null } | null };
 
 export type GetBoardByIdQueryVariables = Exact<{
   id: Scalars['UUID']['input'];
 }>;
 
 
-export type GetBoardByIdQuery = { __typename?: 'Query', board?: { __typename?: 'Board', id: any, name: string, boardImageURL?: string | null, description?: string | null, accessLevel: AccessLevelType, ownerId: any, ownerType: OwnerType, reactionId?: any | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: any, name: string, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null }> | null } | null };
+export type GetBoardByIdQuery = { __typename?: 'Query', board?: { __typename?: 'Board', id: string, name: string, boardImageURL?: string | null, description?: string | null, accessLevel: AccessLevelType, ownerId: string, ownerType: OwnerType, reactionId?: string | null, bookmarked?: boolean | null, pins?: Array<{ __typename?: 'Pin', id: string, name: string, images?: Array<{ __typename?: 'PinImage', id: string, orderNumber: number, imageUrl: string }> | null }> | null } | null };
 
 export type CreatePinMutationVariables = Exact<{
   input: CreatePinInput;
 }>;
 
 
-export type CreatePinMutation = { __typename?: 'Mutation', createPin: { __typename?: 'Pin', id: any, name: string, latitude: number, longitude: number, description?: string | null, rating: number, createdAt: any, images?: Array<{ __typename?: 'PinImage', id: any, orderNumber: number, imageUrl: string }> | null } };
+export type CreatePinMutation = { __typename?: 'Mutation', createPin: { __typename?: 'Pin', id: string, name: string, latitude: number, longitude: number, description?: string | null, rating: number, createdAt: string, images?: Array<{ __typename?: 'PinImage', id: string, orderNumber: number, imageUrl: string }> | null } };
 
 export type AddPinToBoardMutationVariables = Exact<{
   pinId: Scalars['UUID']['input'];
@@ -808,7 +849,7 @@ export type AddPinToBoardMutationVariables = Exact<{
 }>;
 
 
-export type AddPinToBoardMutation = { __typename?: 'Mutation', addPinToBoard: { __typename?: 'Board', id: any, name: string, pins?: Array<{ __typename?: 'Pin', id: any, name: string }> | null } };
+export type AddPinToBoardMutation = { __typename?: 'Mutation', addPinToBoard: { __typename?: 'Board', id: string, name: string, pins?: Array<{ __typename?: 'Pin', id: string, name: string }> | null } };
 
 export type RemovePinFromBoardMutationVariables = Exact<{
   pinId: Scalars['UUID']['input'];
@@ -816,7 +857,7 @@ export type RemovePinFromBoardMutationVariables = Exact<{
 }>;
 
 
-export type RemovePinFromBoardMutation = { __typename?: 'Mutation', removePinFromBoard: { __typename?: 'Board', id: any, name: string, pins?: Array<{ __typename?: 'Pin', id: any, name: string }> | null } };
+export type RemovePinFromBoardMutation = { __typename?: 'Mutation', removePinFromBoard: { __typename?: 'Board', id: string, name: string, pins?: Array<{ __typename?: 'Pin', id: string, name: string }> | null } };
 
 export type UpdateCommentToPinMutationVariables = Exact<{
   id: Scalars['UUID']['input'];
@@ -853,7 +894,7 @@ export type AddImageToPinMutationVariables = Exact<{
 }>;
 
 
-export type AddImageToPinMutation = { __typename?: 'Mutation', addImageToPin: { __typename?: 'PinImage', id: any, imageUrl: string, orderNumber: number } };
+export type AddImageToPinMutation = { __typename?: 'Mutation', addImageToPin: { __typename?: 'PinImage', id: string, imageUrl: string, orderNumber: number } };
 
 export type RemoveImageFromPinMutationVariables = Exact<{
   imageId: Scalars['UUID']['input'];
@@ -884,7 +925,7 @@ export type UpdateUserMutationVariables = Exact<{
 }>;
 
 
-export type UpdateUserMutation = { __typename?: 'Mutation', updateUser: { __typename?: 'User', id: any, nickname: string, email: string, nickTag: string, profilePicture?: string | null, description?: string | null, status: UserStatus, userRating: number, followers: Array<{ __typename?: 'User', id: any, nickname: string }>, following: Array<{ __typename?: 'User', id: any, nickname: string }> } };
+export type UpdateUserMutation = { __typename?: 'Mutation', updateUser: { __typename?: 'User', id: string, nickname: string, email: string, nickTag: string, profilePicture?: string | null, description?: string | null, status: UserStatus, userRating: number, followers: Array<{ __typename?: 'User', id: string, nickname: string }>, following: Array<{ __typename?: 'User', id: string, nickname: string }> } };
 
 export type GetCommentsByPinIdQueryVariables = Exact<{
   pinId: Scalars['UUID']['input'];
@@ -893,14 +934,14 @@ export type GetCommentsByPinIdQueryVariables = Exact<{
 }>;
 
 
-export type GetCommentsByPinIdQuery = { __typename?: 'Query', commentsByPin: Array<{ __typename?: 'CommentToPin', id: any, pinId: any, message: string, createdAt: any, owner: { __typename?: 'User', id: any, nickname: string, profilePicture?: string | null } } | null> };
+export type GetCommentsByPinIdQuery = { __typename?: 'Query', commentsByPin: Array<{ __typename?: 'CommentToPin', id: string, pinId: string, message: string, createdAt: string, owner: { __typename?: 'User', id: string, nickname: string, profilePicture?: string | null } } | null> };
 
 export type AddCommentToPinMutationVariables = Exact<{
   input: AddCommentToPinInput;
 }>;
 
 
-export type AddCommentToPinMutation = { __typename?: 'Mutation', addCommentToPin: { __typename?: 'CommentToPin', id: any, pinId: any, message: string, createdAt: any, owner: { __typename?: 'User', id: any, nickname: string } } };
+export type AddCommentToPinMutation = { __typename?: 'Mutation', addCommentToPin: { __typename?: 'CommentToPin', id: string, pinId: string, message: string, createdAt: string, owner: { __typename?: 'User', id: string, nickname: string } } };
 
 export type UpdatePinCommentMutationVariables = Exact<{
   id: Scalars['UUID']['input'];
@@ -908,7 +949,7 @@ export type UpdatePinCommentMutationVariables = Exact<{
 }>;
 
 
-export type UpdatePinCommentMutation = { __typename?: 'Mutation', updateCommentToPin: { __typename?: 'CommentToPin', id: any, message: string, createdAt: any } };
+export type UpdatePinCommentMutation = { __typename?: 'Mutation', updateCommentToPin: { __typename?: 'CommentToPin', id: string, message: string, createdAt: string } };
 
 export type DeletePinCommentMutationVariables = Exact<{
   id: Scalars['UUID']['input'];
@@ -924,14 +965,14 @@ export type GetCommentsByBoardIdQueryVariables = Exact<{
 }>;
 
 
-export type GetCommentsByBoardIdQuery = { __typename?: 'Query', commentsByBoard: Array<{ __typename?: 'CommentToBoard', id: any, boardId: any, message: string, createdAt: any, owner: { __typename?: 'User', id: any, nickname: string, profilePicture?: string | null } } | null> };
+export type GetCommentsByBoardIdQuery = { __typename?: 'Query', commentsByBoard: Array<{ __typename?: 'CommentToBoard', id: string, boardId: string, message: string, createdAt: string, owner: { __typename?: 'User', id: string, nickname: string, profilePicture?: string | null } } | null> };
 
 export type AddCommentToBoardMutationVariables = Exact<{
   input: AddCommentToBoardInput;
 }>;
 
 
-export type AddCommentToBoardMutation = { __typename?: 'Mutation', addCommentToBoard: { __typename?: 'CommentToBoard', id: any, boardId: any, message: string, createdAt: any, owner: { __typename?: 'User', id: any, nickname: string } } };
+export type AddCommentToBoardMutation = { __typename?: 'Mutation', addCommentToBoard: { __typename?: 'CommentToBoard', id: string, boardId: string, message: string, createdAt: string, owner: { __typename?: 'User', id: string, nickname: string } } };
 
 export type UpdateBoardCommentMutationVariables = Exact<{
   id: Scalars['UUID']['input'];
@@ -939,7 +980,7 @@ export type UpdateBoardCommentMutationVariables = Exact<{
 }>;
 
 
-export type UpdateBoardCommentMutation = { __typename?: 'Mutation', updateCommentToBoard: { __typename?: 'CommentToBoard', id: any, message: string, createdAt: any } };
+export type UpdateBoardCommentMutation = { __typename?: 'Mutation', updateCommentToBoard: { __typename?: 'CommentToBoard', id: string, message: string, createdAt: string } };
 
 export type DeleteBoardCommentMutationVariables = Exact<{
   id: Scalars['UUID']['input'];
@@ -951,7 +992,7 @@ export type DeleteBoardCommentMutation = { __typename?: 'Mutation', deleteCommen
 export type GetAvailableReactionsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetAvailableReactionsQuery = { __typename?: 'Query', reactions: Array<{ __typename?: 'Reaction', id: any, type: string, description?: string | null }> };
+export type GetAvailableReactionsQuery = { __typename?: 'Query', reactions: Array<{ __typename?: 'Reaction', id: string, type: string, description?: string | null }> };
 
 export type CountAllReactionsToPinQueryVariables = Exact<{
   pinId: Scalars['UUID']['input'];
@@ -1006,14 +1047,14 @@ export type GetPinReactionIdQueryVariables = Exact<{
 }>;
 
 
-export type GetPinReactionIdQuery = { __typename?: 'Query', pin?: { __typename?: 'Pin', reactionId?: any | null } | null };
+export type GetPinReactionIdQuery = { __typename?: 'Query', pin?: { __typename?: 'Pin', reactionId?: string | null } | null };
 
 export type GetBoardReactionIdQueryVariables = Exact<{
   id: Scalars['UUID']['input'];
 }>;
 
 
-export type GetBoardReactionIdQuery = { __typename?: 'Query', board?: { __typename?: 'Board', reactionId?: any | null } | null };
+export type GetBoardReactionIdQuery = { __typename?: 'Query', board?: { __typename?: 'Board', reactionId?: string | null } | null };
 
 export type IsPinBookmarkedQueryVariables = Exact<{
   id: Scalars['UUID']['input'];
@@ -1096,12 +1137,12 @@ export const GetUserByIdDocument = gql`
     userRating
     profilePicture
     followers {
-        id
-        nickname
+      id
+      nickname
     }
     following {
-        id
-        nickname
+      id
+      nickname
     }
   }
 }
@@ -1250,6 +1291,90 @@ export type GetLikedPinsByUserIdQueryHookResult = ReturnType<typeof useGetLikedP
 export type GetLikedPinsByUserIdLazyQueryHookResult = ReturnType<typeof useGetLikedPinsByUserIdLazyQuery>;
 export type GetLikedPinsByUserIdSuspenseQueryHookResult = ReturnType<typeof useGetLikedPinsByUserIdSuspenseQuery>;
 export type GetLikedPinsByUserIdQueryResult = Apollo.QueryResult<GetLikedPinsByUserIdQuery, GetLikedPinsByUserIdQueryVariables>;
+export const GetLikedPinIdsByUserIdDocument = gql`
+    query GetLikedPinIdsByUserId($userID: UUID!, $limit: Int = 100, $offset: Int = 0) {
+  likedPinsByUser(userID: $userID, limit: $limit, offset: $offset) {
+    id
+  }
+}
+    `;
+
+/**
+ * __useGetLikedPinIdsByUserIdQuery__
+ *
+ * To run a query within a React component, call `useGetLikedPinIdsByUserIdQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetLikedPinIdsByUserIdQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetLikedPinIdsByUserIdQuery({
+ *   variables: {
+ *      userID: // value for 'userID'
+ *      limit: // value for 'limit'
+ *      offset: // value for 'offset'
+ *   },
+ * });
+ */
+export function useGetLikedPinIdsByUserIdQuery(baseOptions: Apollo.QueryHookOptions<GetLikedPinIdsByUserIdQuery, GetLikedPinIdsByUserIdQueryVariables> & ({ variables: GetLikedPinIdsByUserIdQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetLikedPinIdsByUserIdQuery, GetLikedPinIdsByUserIdQueryVariables>(GetLikedPinIdsByUserIdDocument, options);
+      }
+export function useGetLikedPinIdsByUserIdLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetLikedPinIdsByUserIdQuery, GetLikedPinIdsByUserIdQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetLikedPinIdsByUserIdQuery, GetLikedPinIdsByUserIdQueryVariables>(GetLikedPinIdsByUserIdDocument, options);
+        }
+export function useGetLikedPinIdsByUserIdSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetLikedPinIdsByUserIdQuery, GetLikedPinIdsByUserIdQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetLikedPinIdsByUserIdQuery, GetLikedPinIdsByUserIdQueryVariables>(GetLikedPinIdsByUserIdDocument, options);
+        }
+export type GetLikedPinIdsByUserIdQueryHookResult = ReturnType<typeof useGetLikedPinIdsByUserIdQuery>;
+export type GetLikedPinIdsByUserIdLazyQueryHookResult = ReturnType<typeof useGetLikedPinIdsByUserIdLazyQuery>;
+export type GetLikedPinIdsByUserIdSuspenseQueryHookResult = ReturnType<typeof useGetLikedPinIdsByUserIdSuspenseQuery>;
+export type GetLikedPinIdsByUserIdQueryResult = Apollo.QueryResult<GetLikedPinIdsByUserIdQuery, GetLikedPinIdsByUserIdQueryVariables>;
+export const GetBookmarkedPinIdsByUserIdDocument = gql`
+    query GetBookmarkedPinIdsByUserId($userID: UUID!, $limit: Int = 100, $offset: Int = 0) {
+  bookmarkedPinsByUser(userID: $userID, limit: $limit, offset: $offset) {
+    id
+  }
+}
+    `;
+
+/**
+ * __useGetBookmarkedPinIdsByUserIdQuery__
+ *
+ * To run a query within a React component, call `useGetBookmarkedPinIdsByUserIdQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetBookmarkedPinIdsByUserIdQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetBookmarkedPinIdsByUserIdQuery({
+ *   variables: {
+ *      userID: // value for 'userID'
+ *      limit: // value for 'limit'
+ *      offset: // value for 'offset'
+ *   },
+ * });
+ */
+export function useGetBookmarkedPinIdsByUserIdQuery(baseOptions: Apollo.QueryHookOptions<GetBookmarkedPinIdsByUserIdQuery, GetBookmarkedPinIdsByUserIdQueryVariables> & ({ variables: GetBookmarkedPinIdsByUserIdQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetBookmarkedPinIdsByUserIdQuery, GetBookmarkedPinIdsByUserIdQueryVariables>(GetBookmarkedPinIdsByUserIdDocument, options);
+      }
+export function useGetBookmarkedPinIdsByUserIdLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetBookmarkedPinIdsByUserIdQuery, GetBookmarkedPinIdsByUserIdQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetBookmarkedPinIdsByUserIdQuery, GetBookmarkedPinIdsByUserIdQueryVariables>(GetBookmarkedPinIdsByUserIdDocument, options);
+        }
+export function useGetBookmarkedPinIdsByUserIdSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetBookmarkedPinIdsByUserIdQuery, GetBookmarkedPinIdsByUserIdQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetBookmarkedPinIdsByUserIdQuery, GetBookmarkedPinIdsByUserIdQueryVariables>(GetBookmarkedPinIdsByUserIdDocument, options);
+        }
+export type GetBookmarkedPinIdsByUserIdQueryHookResult = ReturnType<typeof useGetBookmarkedPinIdsByUserIdQuery>;
+export type GetBookmarkedPinIdsByUserIdLazyQueryHookResult = ReturnType<typeof useGetBookmarkedPinIdsByUserIdLazyQuery>;
+export type GetBookmarkedPinIdsByUserIdSuspenseQueryHookResult = ReturnType<typeof useGetBookmarkedPinIdsByUserIdSuspenseQuery>;
+export type GetBookmarkedPinIdsByUserIdQueryResult = Apollo.QueryResult<GetBookmarkedPinIdsByUserIdQuery, GetBookmarkedPinIdsByUserIdQueryVariables>;
 export const GetBookmarkedPinsByUserIdDocument = gql`
     query GetBookmarkedPinsByUserId($userID: UUID!, $limit: Int = 10, $offset: Int = 0) {
   bookmarkedPinsByUser(userID: $userID, limit: $limit, offset: $offset) {
@@ -1316,18 +1441,6 @@ export const UpdatePinDocument = gql`
     latitude
     longitude
     description
-    rating
-    createdAt
-    owner {
-      id
-      nickname
-      profilePicture
-    }
-    images {
-      id
-      orderNumber
-      imageUrl
-    }
   }
 }
     `;
@@ -1364,28 +1477,6 @@ export const UpdateBoardDocument = gql`
     id
     name
     description
-    accessLevel
-    ownerId
-    authorId
-    ownerType
-    createdAt
-    savedAt
-    pins {
-      id
-      name
-      owner {
-        id
-        nickname
-        profilePicture
-      }
-      images {
-        id
-        orderNumber
-        imageUrl
-      }
-    }
-    reactionId
-    bookmarked
   }
 }
     `;
@@ -1541,34 +1632,94 @@ export type GetLikedBoardsByUserIdQueryHookResult = ReturnType<typeof useGetLike
 export type GetLikedBoardsByUserIdLazyQueryHookResult = ReturnType<typeof useGetLikedBoardsByUserIdLazyQuery>;
 export type GetLikedBoardsByUserIdSuspenseQueryHookResult = ReturnType<typeof useGetLikedBoardsByUserIdSuspenseQuery>;
 export type GetLikedBoardsByUserIdQueryResult = Apollo.QueryResult<GetLikedBoardsByUserIdQuery, GetLikedBoardsByUserIdQueryVariables>;
+export const GetLikedBoardIdsByUserIdDocument = gql`
+    query GetLikedBoardIdsByUserId($userID: UUID!, $limit: Int = 100, $offset: Int = 0) {
+  likedBoardsByUser(userID: $userID, limit: $limit, offset: $offset) {
+    id
+  }
+}
+    `;
+
+/**
+ * __useGetLikedBoardIdsByUserIdQuery__
+ *
+ * To run a query within a React component, call `useGetLikedBoardIdsByUserIdQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetLikedBoardIdsByUserIdQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetLikedBoardIdsByUserIdQuery({
+ *   variables: {
+ *      userID: // value for 'userID'
+ *      limit: // value for 'limit'
+ *      offset: // value for 'offset'
+ *   },
+ * });
+ */
+export function useGetLikedBoardIdsByUserIdQuery(baseOptions: Apollo.QueryHookOptions<GetLikedBoardIdsByUserIdQuery, GetLikedBoardIdsByUserIdQueryVariables> & ({ variables: GetLikedBoardIdsByUserIdQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetLikedBoardIdsByUserIdQuery, GetLikedBoardIdsByUserIdQueryVariables>(GetLikedBoardIdsByUserIdDocument, options);
+      }
+export function useGetLikedBoardIdsByUserIdLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetLikedBoardIdsByUserIdQuery, GetLikedBoardIdsByUserIdQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetLikedBoardIdsByUserIdQuery, GetLikedBoardIdsByUserIdQueryVariables>(GetLikedBoardIdsByUserIdDocument, options);
+        }
+export function useGetLikedBoardIdsByUserIdSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetLikedBoardIdsByUserIdQuery, GetLikedBoardIdsByUserIdQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetLikedBoardIdsByUserIdQuery, GetLikedBoardIdsByUserIdQueryVariables>(GetLikedBoardIdsByUserIdDocument, options);
+        }
+export type GetLikedBoardIdsByUserIdQueryHookResult = ReturnType<typeof useGetLikedBoardIdsByUserIdQuery>;
+export type GetLikedBoardIdsByUserIdLazyQueryHookResult = ReturnType<typeof useGetLikedBoardIdsByUserIdLazyQuery>;
+export type GetLikedBoardIdsByUserIdSuspenseQueryHookResult = ReturnType<typeof useGetLikedBoardIdsByUserIdSuspenseQuery>;
+export type GetLikedBoardIdsByUserIdQueryResult = Apollo.QueryResult<GetLikedBoardIdsByUserIdQuery, GetLikedBoardIdsByUserIdQueryVariables>;
+export const GetBookmarkedBoardIdsByUserIdDocument = gql`
+    query GetBookmarkedBoardIdsByUserId($userID: UUID!, $limit: Int = 100, $offset: Int = 0) {
+  bookmarkedBoardsByUser(userID: $userID, limit: $limit, offset: $offset) {
+    id
+  }
+}
+    `;
+
+/**
+ * __useGetBookmarkedBoardIdsByUserIdQuery__
+ *
+ * To run a query within a React component, call `useGetBookmarkedBoardIdsByUserIdQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetBookmarkedBoardIdsByUserIdQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetBookmarkedBoardIdsByUserIdQuery({
+ *   variables: {
+ *      userID: // value for 'userID'
+ *      limit: // value for 'limit'
+ *      offset: // value for 'offset'
+ *   },
+ * });
+ */
+export function useGetBookmarkedBoardIdsByUserIdQuery(baseOptions: Apollo.QueryHookOptions<GetBookmarkedBoardIdsByUserIdQuery, GetBookmarkedBoardIdsByUserIdQueryVariables> & ({ variables: GetBookmarkedBoardIdsByUserIdQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetBookmarkedBoardIdsByUserIdQuery, GetBookmarkedBoardIdsByUserIdQueryVariables>(GetBookmarkedBoardIdsByUserIdDocument, options);
+      }
+export function useGetBookmarkedBoardIdsByUserIdLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetBookmarkedBoardIdsByUserIdQuery, GetBookmarkedBoardIdsByUserIdQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetBookmarkedBoardIdsByUserIdQuery, GetBookmarkedBoardIdsByUserIdQueryVariables>(GetBookmarkedBoardIdsByUserIdDocument, options);
+        }
+export function useGetBookmarkedBoardIdsByUserIdSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetBookmarkedBoardIdsByUserIdQuery, GetBookmarkedBoardIdsByUserIdQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetBookmarkedBoardIdsByUserIdQuery, GetBookmarkedBoardIdsByUserIdQueryVariables>(GetBookmarkedBoardIdsByUserIdDocument, options);
+        }
+export type GetBookmarkedBoardIdsByUserIdQueryHookResult = ReturnType<typeof useGetBookmarkedBoardIdsByUserIdQuery>;
+export type GetBookmarkedBoardIdsByUserIdLazyQueryHookResult = ReturnType<typeof useGetBookmarkedBoardIdsByUserIdLazyQuery>;
+export type GetBookmarkedBoardIdsByUserIdSuspenseQueryHookResult = ReturnType<typeof useGetBookmarkedBoardIdsByUserIdSuspenseQuery>;
+export type GetBookmarkedBoardIdsByUserIdQueryResult = Apollo.QueryResult<GetBookmarkedBoardIdsByUserIdQuery, GetBookmarkedBoardIdsByUserIdQueryVariables>;
 export const GetBookmarkedBoardsByUserIdDocument = gql`
     query GetBookmarkedBoardsByUserId($userID: UUID!, $limit: Int = 10, $offset: Int = 0) {
   bookmarkedBoardsByUser(userID: $userID, limit: $limit, offset: $offset) {
     id
-    name
-    description
-    accessLevel
-    ownerId
-    authorId
-    ownerType
-    createdAt
-    savedAt
-    pins {
-      id
-      name
-      owner {
-        id
-        nickname
-        profilePicture
-      }
-      images {
-        id
-        orderNumber
-        imageUrl
-      }
-    }
-    reactionId
-    bookmarked
   }
 }
     `;
