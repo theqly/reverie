@@ -4,6 +4,7 @@ import { useNavigate, useParams, useLocation } from 'react-router-dom';
 
 import styles from './CreatePinPage.module.css';
 
+import { getUserIdFromToken } from '../../auth/tokenStorage';
 import Header from '../../pages/Header';
 import MapModal from '../map/MapModal';
 import { useToast } from '../../pages/ToastContext';
@@ -20,7 +21,6 @@ import type {
 type PinData = NonNullable<
   Awaited<ReturnType<typeof getPinById>>
 >;
-const TEMP_USER_ID = '00000000-0000-0000-0000-000000000001';
 
 const EditPinPage = () => {
   const navigate = useNavigate();
@@ -149,8 +149,19 @@ const EditPinPage = () => {
       return;
     }
 
+    const userId = getUserIdFromToken();
+    if (!userId) {
+      showToast('Войдите в аккаунт, чтобы сохранить изменения', true);
+      return;
+    }
+    if (originalPin.owner.id !== userId) {
+      showToast('Редактировать пин может только его владелец', true);
+      return;
+    }
+
     const payload: UpdatePinInput = {
-      userId: TEMP_USER_ID,
+      userId,
+      rating: originalPin.rating,
       name: pinName.trim(),
       description: pinInfo,
       latitude: pinLatitude,
