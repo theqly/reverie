@@ -43,7 +43,7 @@ body {
   font-size: 16px;
   width: 600px;
 
-  background-image: url('../assets/search.svg');
+  background-image: url('../../assets/search.svg');
   background-size: 15px;
   background-position: 10px 14px;
   background-repeat: no-repeat;
@@ -70,7 +70,7 @@ h1 {
   width: 40px;
   margin-right: 20px;
 
-  background-image: url('../assets/back.svg');
+  background-image: url('../../assets/back.svg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -174,7 +174,7 @@ h1 {
   padding-left: 40px;
   font-size: 16px;
 
-  background-image: url('../assets/plus.svg');
+  background-image: url('../../assets/plus.svg');
   background-size: 30px;
   background-position: left center;
   background-repeat: no-repeat;
@@ -227,7 +227,7 @@ h1 {
   height: 30px;
   text-align: start;
 
-  background-image: url('../assets/cursor.svg');
+  background-image: url('../../assets/cursor.svg');
   background-size: 13px;
   background-position: calc(100% - 10px) center;
   background-repeat: no-repeat;

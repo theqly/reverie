@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import Header from '../../pages/Header';
 import ReactionBlock from '../../pages/ReactionBlock';
-import MapPicker from '../map/MapPicker';
+import MapShower from '../map/MapShower';
 import styles from './PinViewPage.module.css';
 import placeholder from '../../assets/placeholder1.jpg';
 
@@ -285,7 +285,7 @@ const PinViewPage = () => {
           </div>
         </div>
         <div className={styles.mapWrapperFixed}>
-          <MapPicker key={pin.id} initialCoords={[pin.latitude, pin.longitude]} onSelect={() => {}} />
+          <MapShower key={pin.id} readOnly initialCoords={[pin.latitude, pin.longitude]} height="100%" />
         </div>
       </div>
 
