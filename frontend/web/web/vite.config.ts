@@ -14,6 +14,10 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
+      '/pin-search': {
+        target: 'http://127.0.0.1:8082',
+        rewrite: () => '/query',
+      },
       '/api': {
         target: 'http://localhost:14000',
         changeOrigin: true,
