@@ -1,23 +1,20 @@
 import React from 'react';
 import styles from './Header.module.css';
 import logo from '../assets/Reverie.svg';
-import { useNavigate } from 'react-router-dom';
-import { useToast } from './ToastContext';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getUserIdFromToken } from '../auth/tokenStorage';
 
 const Header: React.FC = () => {
   const navigate = useNavigate();
-  const { showToast } = useToast(); // теперь можем вызывать showToast
-  let id = getUserIdFromToken();
-
-const handleProfile = () => {
-  window.location.href = `/profile/${id}`; // Полная перезагрузка
-  // или
-};
+  const [params] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const handleProfile = () => navigate(`/profile/${getUserIdFromToken()}`);
   const handleLogoClick = () => navigate('/feed');
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') console.log('Поиск:', (e.target as HTMLInputElement).value);
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
+    const value = e.currentTarget.value.trim();
+    navigate(value ? `/search?q=${encodeURIComponent(value)}` : '/feed');
   };
 
   return (
@@ -29,7 +26,12 @@ const handleProfile = () => {
 
         <input
           className={styles.search_input}
-          placeholder="Поиск..."
+          key={query}
+          defaultValue={query}
+          type="search"
+          maxLength={150}
+          aria-label="Поиск пинов"
+          placeholder="Поиск пинов…"
           onKeyDown={handleSearchKeyDown}
         />
         <button onClick={handleProfile} className={styles.profileBtn}></button>

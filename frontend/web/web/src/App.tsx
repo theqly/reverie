@@ -10,6 +10,7 @@ import MapPage from './features/map/MapPage';
 import LikedPins from './pages/LikedPins';
 import Profile from './features/profiles/Profile';
 import LoginRedirect from './pages/LoginRedirect';
+import SearchPage from './pages/SearchPage';
 import Feed from './pages/Feed';
 import AuthCallbackPage from './pages/AuthCallbackPage';
 
@@ -26,6 +27,7 @@ function App() {
           <Route path="/pin/create" element={<CreatePinPage />} />
           <Route path="/pin/edit/:id" element={<EditPinPage />} />
           <Route path="/login" element={<LoginRedirect />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/feed" element={<Feed />} />
 
           <Route path="/pin/:pinId" element={<PinViewPage />} />

@@ -9,6 +9,7 @@ interface PinGridItemData {
   title: string;
   location?: string;
   author?: string;
+  ownerId?: string;
   authorAvatar?: string | null;
   image?: string | null;
   images?: Array<{
