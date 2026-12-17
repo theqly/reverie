@@ -325,6 +325,7 @@ const CreatePinPage = () => {
       {isAddPinModalOpen && (
         <AddPinModal
           onClose={() => setIsAddPinModalOpen(false)}
+          busy={addingToCollection}
           onSelectCollection={handleSelectCollection}
         />
       )}

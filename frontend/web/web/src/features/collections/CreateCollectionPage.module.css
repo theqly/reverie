@@ -42,7 +42,7 @@ body {
   color: black;
   width: 600px;
 
-  background-image: url('../assets/search.svg');
+  background-image: url('../../assets/search.svg');
   background-size: 15px 15px;
   background-position: 10px 14px;
   background-repeat: no-repeat;
@@ -67,7 +67,7 @@ body {
 
 .back_btn {
   padding: 8px 16px;
-  background-image: url('../assets/back.svg');
+  background-image: url('../../assets/back.svg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -134,7 +134,7 @@ body {
   padding-left: 40px;
   font-size: 16px;
 
-  background-image: url('../assets/plus.svg');
+  background-image: url('../../assets/plus.svg');
   background-size: 30px 30px;
   background-position: left center;
 

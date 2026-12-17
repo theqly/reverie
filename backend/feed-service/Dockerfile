@@ -1,12 +1,11 @@
 FROM golang:1.24.1-alpine AS builder
 WORKDIR /app
-
-COPY go.mod go.sum ./
-RUN go mod download
-
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux go build -o feed-service ./cmd/
+# Download only the dependencies used by the HTTP endpoint.
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    GODEBUG=http2client=0 CGO_ENABLED=0 go build -mod=readonly -o feed-service ./cmd/
 
 FROM alpine:latest
 RUN apk --no-cache add ca-certificates

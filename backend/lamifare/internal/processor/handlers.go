@@ -297,6 +297,7 @@ func (p *Processor) handlePinCreated(ctx context.Context, e *events.PinCreated) 
 		"pin_id":      e.PinID,
 		"name":        e.Name,
 		"description": e.Description,
+		"address":     e.Address,
 		"owner_id":    e.OwnerID,
 		"rating":      e.Rating,
 		"place_id":    e.PlaceID,
@@ -318,12 +319,10 @@ func (p *Processor) handlePinUpdated(ctx context.Context, e *events.PinUpdated) 
 		return errMalformed
 	}
 
-	payload := map[string]interface{}{}
-	if e.Name != "" {
-		payload["name"] = e.Name
-	}
-	if e.Description != "" {
-		payload["description"] = e.Description
+	payload := map[string]interface{}{
+		"pin_id":      e.PinID,
+		"name":        e.Name,
+		"description": e.Description,
 	}
 	if e.Latitude != 0 || e.Longitude != 0 {
 		payload["location"] = map[string]float64{"lat": e.Latitude, "lon": e.Longitude}

@@ -519,7 +519,7 @@
   padding-left: 40px;
   font-size: 16px;
 
-  background-image: url('../assets/plus.svg');
+  background-image: url('../../assets/plus.svg');
   background-size: 30px 30px;
   background-position: left center ;
   
@@ -775,7 +775,7 @@
   padding-left: 40px;
   font-size: 16px;
 
-  background-image: url('../assets/plus.svg');
+  background-image: url('../../assets/plus.svg');
   background-size: 30px 30px;
   background-position: left center ;
   

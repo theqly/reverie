@@ -6,7 +6,6 @@ package resolver
 
 import (
 	"context"
-	"fmt"
 	"profile-service/graph/generated"
 	"profile-service/graph/model"
 
@@ -15,7 +14,7 @@ import (
 
 // FindUserByID is the resolver for the findUserByID field.
 func (r *entityResolver) FindUserByID(ctx context.Context, id uuid.UUID) (*model.User, error) {
-	panic(fmt.Errorf("not implemented: FindUserByID - findUserByID"))
+	return r.Query().UserByID(ctx, id)
 }
 
 // Entity returns generated.EntityResolver implementation.

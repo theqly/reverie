@@ -9,49 +9,44 @@ import (
 	"encoding/json"
 	"feed-service/graph/generated"
 	"feed-service/graph/model"
+	"strings"
 
 	"github.com/google/uuid"
 )
 
 // SearchPins is the resolver for the searchPins field.
 func (r *queryResolver) SearchPins(ctx context.Context, query string) ([]*model.Pin, error) {
-	searchQuery := map[string]interface{}{
-		"query": map[string]interface{}{
-			"bool": map[string]interface{}{
-				"must": []interface{}{
-					map[string]interface{}{
-						"multi_match": map[string]interface{}{
-							"query":     query,
-							"fields":    []string{"name^2", "description", "place_name", "place_purpose_name", "place_type"},
-							"fuzziness": "AUTO",
-						},
-					},
-				},
-				"filter": []interface{}{
-					map[string]interface{}{
-						"term": map[string]interface{}{
-							"access_level": "public",
-						},
-					},
-				},
-			},
-		},
-		"size": 20,
+	query = strings.TrimSpace(query)
+	if query == "" {
+		return []*model.Pin{}, nil
 	}
 
-	raw, err := r.OSClient.Search(ctx, "pins-*", searchQuery)
+	// Lamifare writes pins to a single index. Access levels belong to boards.
+	raw, err := r.OSClient.Search(ctx, "pins", map[string]interface{}{
+		"query": map[string]interface{}{
+			"multi_match": map[string]interface{}{
+				"query":     query,
+				"fields":    []string{"name^3", "description", "address"},
+				"fuzziness": "AUTO",
+			},
+		},
+		"_source": []string{"pin_id", "name", "owner_id", "description", "address", "created_at"},
+		"size":    20,
+	})
 	if err != nil {
 		return nil, err
 	}
 
-	var pins []*model.Pin
+	pins := make([]*model.Pin, 0, len(raw))
 	for _, src := range raw {
-		var p model.Pin
-		if err := json.Unmarshal(src, &p); err == nil {
-			pins = append(pins, &p)
+		var pin model.Pin
+		if err := json.Unmarshal(src, &pin); err != nil {
+			return nil, err
+		}
+		if pin.PinID != uuid.Nil {
+			pins = append(pins, &pin)
 		}
 	}
-
 	return pins, nil
 }
 

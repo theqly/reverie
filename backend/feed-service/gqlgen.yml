@@ -1,5 +1,6 @@
 schema:
-  - graph/schema/feed.graphqls
+  # Standalone demo endpoint. graph/schema is the separate Apollo router contract.
+  - graph/search.graphqls
 
 exec:
   filename: graph/generated/generated.go

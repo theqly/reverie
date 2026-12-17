@@ -43,7 +43,7 @@ body {
   font-size: 16px;
   width: 600px;
 
-  background-image: url('../assets/search.svg');
+  background-image: url('../../assets/search.svg');
   background-size: 15px;
   background-position: 10px 14px;
   background-repeat: no-repeat;
@@ -74,7 +74,7 @@ body {
   /* margin-right: auto; */
   margin-right: 20px;
 
-  background-image: url('../assets/back.svg');
+  background-image: url('../../assets/back.svg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -257,7 +257,7 @@ ul.follow_options li:last-child {
   text-overflow: ellipsis;
   padding-left: 17px;
 
-  background-image: url('../assets/location_on.svg');
+  background-image: url('../../assets/location_on.svg');
   background-size: 12px 12px;
   background-position: left 3px top 2px;
 
@@ -382,7 +382,7 @@ ul.follow_options li:last-child {
   margin-left: 2px;
   padding-left: 26px;
 
-  background-image: url('../assets/location_on.svg');
+  background-image: url('../../assets/location_on.svg');
   background-size: 18px 18px;
   background-position: left 6px top 5px;
 
@@ -455,7 +455,7 @@ ul.follow_options li:last-child {
   width: 40px;
   border-radius: 10px;
 
-  background-image: url('../assets/Settings.svg');
+  background-image: url('../../assets/Settings.svg');
   background-size: 20px 20px;
   background-color: rgb(236, 236, 236);
 
@@ -472,7 +472,7 @@ ul.follow_options li:last-child {
   width: 40px;
   border-radius: 10px;
 
-  background-image: url('../assets/Share.svg');
+  background-image: url('../../assets/Share.svg');
     background-size: 20px 20px;
     background-color:   rgb(236, 236, 236);
 
@@ -537,7 +537,7 @@ ul.follow_options li:last-child {
   padding-left: 40px;
   font-size: 16px;
 
-  background-image: url('../assets/plus.svg');
+  background-image: url('../../assets/plus.svg');
   background-size: 30px 30px;
   background-position: left center;
 
@@ -622,7 +622,7 @@ ul.follow_options li:last-child {
   margin-left: 2px;
   padding-left: 26px;
 
-  background-image: url('../assets/location_on.svg');
+  background-image: url('../../assets/location_on.svg');
   background-size: 18px 18px;
   background-position: left 6px top 5px;
 
@@ -638,7 +638,7 @@ ul.follow_options li:last-child {
   margin-top: 10px;
   margin-left: 2px;
 
-  background-image: url('../assets/location_on.svg');
+  background-image: url('../../assets/location_on.svg');
   background-size: 18px 18px;
   background-position: left 6px top 5px;
   background-repeat: no-repeat;

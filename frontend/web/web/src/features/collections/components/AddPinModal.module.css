@@ -12,6 +12,8 @@
   background: #fff;
   padding: 28px 28px;
   width: 360px;
+  max-height: 75vh;
+  overflow-y: auto;
   border-radius: 18px;
   display: flex;
   flex-direction: column;
@@ -58,7 +60,7 @@
   margin-left: auto;
   margin-top: -10px;
   margin-right: -10px;
-  background-image: url('../assets/close.svg');
+  background-image: url('../../../assets/close.svg');
   background-size: 25px 25px;
   background-position: center;
 
